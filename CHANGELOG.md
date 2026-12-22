@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0 (beta) - 2026-12-22
+
+- Goals: choose how many hours you want to do per day, in total or for each program. Tikko tells you when you get there.
+- A notice when you come back to the PC, with how long you were away. You can turn it off in Settings.
+- Adding a program is easier: press "Click its window" and click the program you want to count.
+- Tikko asks once if you want it to open with Windows, so it does not stop counting after a restart.
+- "Send feedback" button in Settings: tell us an idea, a bug or something you liked without leaving the app.
+- New installer: one window to install, repair and uninstall, in English or Portuguese. If something goes wrong halfway, the previous version comes back.
+- After an update, the app shows what changed.
+- Fixed: with a game or video in full screen on another monitor, Tikko could update in the middle of it.
+
 ## 1.1.0 (beta) - 2026-12-22
 
 - 7ZONE account (optional): sign in with a code sent to your email. Your settings and program list are saved in your account, locked before they leave your PC.

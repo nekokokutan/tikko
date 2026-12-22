@@ -36,12 +36,14 @@
 - **Active and idle.** Stop using the mouse and keyboard for a minute and the time goes to **idle** instead. So a render still shows up, just not mixed with your hands-on time. You can make it 15 seconds or 5 minutes instead.
 - **Week, month and year.** A chart with active and idle time, your average, and how much went to each program. Each one gets its own color, in the chart and in the list. Click the color to change it, or point at a bar to see that day or month.
 - **A small bar on your screen.** Shows the program you're in and its time today, on top of everything. It doesn't take focus from the program you're using. Drag it anywhere, pick the size and how see-through it is. Off until you turn it on.
+- **Goals.** Pick how many hours you want to do per day, in total or for each program. Tikko tells you when you get there.
+- **Welcome back.** When you return to the PC, a notice says how long you were away. You can turn it off.
 - **Pause and shortcuts.** Pause when you want, and set a key for it if you like. Shortcuts are off until you pick one.
 
 ## ✦ Get started
 
 1. Download the `.exe` from **[Releases](../../releases/latest)** and open it. Pick English or Portuguese, then install. No admin needed.
-2. Click **Add program** and pick the ones you want to count.
+2. Click **Add program** and pick the ones you want to count, or press **Click its window** and click the program on your screen.
 3. Work. Check **Today** or **Summary** whenever you're curious.
 
 Closing the window keeps Tikko counting in the tray. To quit for good, use **Settings**.
@@ -62,7 +64,7 @@ Closing the window keeps Tikko counting in the tray. To quit for good, use **Set
 - **Who makes it:** [Neko_Kokutan](https://github.com/nekokokutan), part of [7ZONE](https://7zone.com.br).
 - **It doesn't spy on you.** Tikko knows which program is in front and when you last moved the mouse or pressed a key. It never reads which keys, what's in your windows, or the sites you visit.
 - **What it saves:** for the programs on your list only, the name, where the program is, and how long you used it. It stays on your PC, in `%APPDATA%\Tikko`, unless you sign in to the optional account. Programs that aren't on your list are never saved.
-- **It goes online for updates,** and for your account if you want one. It reads a version list on GitHub and downloads new versions from GitHub. No stats, no error reports.
+- **It goes online for updates,** and for your account if you want one. It reads a version list on GitHub and downloads new versions from GitHub. If you use **Send feedback**, it sends the message you wrote, with the app's name and version. No stats, no error reports.
 - **7ZONE account (optional).** Sign in with a code sent to your email, no password, and your settings, your program list and your times are saved in your account, with the times from all your PCs added up. They're locked on your PC before they are uploaded, and not even we can read them. Save your recovery code: without it, or another signed-in PC, that copy can't be recovered, not even by us. What is on your PC stays there.
 - **Updates are checked twice.** Tikko only opens an update if the version list has our signature and the file's SHA-256 (its fingerprint) matches. It updates itself while your PC is idle. Rather decide each time? Turn off **Update by itself** in **Settings**. What changed in each version is in the [changelog](CHANGELOG.md).
 - **It checks itself.** Every time Tikko opens, it checks its own code. If something changed it, it doesn't start.
