@@ -1,0 +1,79 @@
+{
+  "name": "tikko",
+  "productName": "Tikko",
+  "version": "1.2.0",
+  "beta": true,
+  "description": "Conta quanto tempo você passa em cada programa",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test --test-timeout=8000 \"tests/*.test.js\"",
+    "predist": "npm test",
+    "dist": "electron-builder --win"
+  },
+  "author": "Neko_Kokutan",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "commonjs",
+  "devDependencies": {
+    "acorn": "^8.15.0",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "koffi": "3.5.1"
+  },
+  "build": {
+    "appId": "com.nekokokutan.tikko",
+    "productName": "Tikko",
+    "files": [
+      {
+        "from": ".pack/src",
+        "to": "src"
+      },
+      "build/icon.png",
+      "build/icon.ico",
+      "build/tray.png",
+      "package.json",
+      "LICENSE",
+      "LICENSE.pt-BR.md",
+      "THIRD_PARTY_NOTICES.md"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis"
+      ],
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Tikko",
+      "uninstallDisplayName": "Tikko",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerLanguages": [
+        "pt_BR"
+      ],
+      "language": "1046",
+      "artifactName": "Tikko-Setup-${version}.exe",
+      "include": "build/installer.nsh",
+      "warningsAsErrors": false
+    },
+    "beforePack": "./build/pack.js",
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    }
+  }
+}

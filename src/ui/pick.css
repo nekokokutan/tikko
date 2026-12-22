@@ -1,0 +1,11 @@
+* { margin: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; user-select: none; cursor: crosshair; font: 13px/18px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: rgba(255,255,255,.93); }
+/* Never fully transparent: Windows would let the click through. */
+body { background: rgba(10,12,12,.38); }
+body.on { background: rgba(10,12,12,.02); }
+#frame { position: absolute; border-radius: 10px; background: rgba(47,199,157,.12); box-shadow: 0 0 0 3px #2fc79d, 0 0 0 9999px rgba(10,12,12,.38); }
+#frame.no { background: rgba(255,255,255,.05); box-shadow: 0 0 0 3px rgba(255,255,255,.45), 0 0 0 9999px rgba(10,12,12,.38); }
+#tag { position: absolute; left: 12px; top: 12px; max-width: calc(100% - 24px); padding: 6px 12px; border-radius: 999px; background: #1b1c1d; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#help { position: absolute; left: 50%; bottom: 48px; transform: translateX(-50%); padding: 12px 20px; border-radius: 16px; background: #1b1c1d; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 12px 32px rgba(0,0,0,.4); text-align: center; white-space: nowrap; pointer-events: none; }
+#help b { display: block; font-size: 15px; line-height: 20px; font-weight: 600; } #help span { color: rgba(255,255,255,.64); }
+[hidden] { display: none !important; }
