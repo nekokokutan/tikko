@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2 (beta) - 2026-12-22
+
+- Summary: each program has its own color in the chart and in the list. Click the color to change it.
+- Point at a bar to see the time of each program on that day or month.
+- Closing the floating bar with a right click also turns off "Show the floating bar".
+- "Open with Windows" shows the right state when it was changed in Task Manager.
+- The app code is now checked every time it opens: if it was changed, the app does not start.
+
 ## 1.0.1 (beta) - 2026-12-21
 
 - The floating bar has slightly less rounded corners.
