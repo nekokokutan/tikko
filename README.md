@@ -14,7 +14,7 @@
 </p>
 
 <p align="center"><b>Free · Windows</b> · in English and Portuguese</p>
-<p align="center"><b>✦ New in 1.1:</b> an optional <a href="#-is-it-safe">7ZONE account</a> adds up your times from all your PCs.</p>
+<p align="center"><b>✦ New in 1.2:</b> set a daily goal and Tikko tells you when you get there. An optional <a href="#-is-it-safe">7ZONE account</a> adds up your times from all your PCs.</p>
 <p align="center"><sub>Windows showed a warning? <a href="#-is-it-safe">It's not a virus, here's why</a>.</sub></p>
 
 <br>
@@ -46,7 +46,7 @@
 2. Click **Add program** and pick the ones you want to count, or press **Click its window** and click the program on your screen.
 3. Work. Check **Today** or **Summary** whenever you're curious.
 
-Closing the window keeps Tikko counting in the tray. To quit for good, use **Settings**.
+Tikko asks once if you want it to open with Windows, so it keeps counting after a restart. Closing the window keeps it counting in the tray. To quit for good, use **Settings**.
 
 **Need:** Windows 10 or 11 (64-bit).
 
