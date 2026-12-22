@@ -25,7 +25,7 @@
 
 
 <p align="center"><img src="media/tikko-summary.gif" alt="Week, month and year, program by program" width="100%"></p>
-<p align="center"><img src="media/tikko-bar.gif" alt="A small bar with today's time on your screen" width="100%"></p>
+<p align="center"><img src="media/tikko-bar-101.gif" alt="A small bar with today's time on your screen" width="100%"></p>
 
 <p align="center"><sub>Recorded with the app's real interface and sample data. Some clips are sped up.</sub></p>
 
