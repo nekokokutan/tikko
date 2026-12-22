@@ -18,15 +18,16 @@
 
 <br>
 
-<p align="center"><img src="media/today.png" alt="Tikko today: active, idle and total time, and how much went to each program" width="82%"></p>
+<p align="center"><img src="media/tikko-count.gif" alt="Counts by itself: the time goes to the program in front" width="100%"></p>
+<p align="center"><img src="media/tikko-idle.gif" alt="Active and idle time, kept apart" width="100%"></p>
+
 <p align="center"><img src="media/highlights.png" alt="Counts by itself, active and idle time, week month and year, a small bar on your screen, stays on your PC, free." width="100%"></p>
 
 
-<p>
-<img src="media/summary-month.png" width="49%" alt="Summary of a month, with a chart of active and idle time">
-<img src="media/bar.png" width="49%" alt="Settings of the floating bar: where it sits, size and opacity">
-</p>
-<p align="center"><sub>The app's real interface, with sample data.</sub></p>
+<p align="center"><img src="media/tikko-summary.gif" alt="Week, month and year, program by program" width="100%"></p>
+<p align="center"><img src="media/tikko-bar.gif" alt="A small bar with today's time on your screen" width="100%"></p>
+
+<p align="center"><sub>Recorded with the app's real interface and sample data. Some clips are sped up.</sub></p>
 
 ## ✦ What it does
 
