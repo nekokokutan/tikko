@@ -25,6 +25,7 @@
 
 
 <p align="center"><img src="media/tikko-summary-102.gif" alt="Week, month and year, program by program" width="100%"></p>
+<p align="center"><img src="media/tikko-bar-121.gif" alt="A small bar with today's time stays on your screen while you work in Notepad" width="100%"></p>
 
 <p align="center"><sub>Recorded with the app's real interface and sample data. Some clips are sped up.</sub></p>
 
