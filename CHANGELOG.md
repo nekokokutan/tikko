@@ -1,0 +1,17 @@
+# Changelog
+
+## 1.0.0 (beta) - 2026-12-21
+
+First public version.
+
+- Counts the time of the programs you choose, only while they are in front.
+- Active and idle kept apart: active is when you use the mouse or keyboard; idle is when the program is in front with no input for over 15 seconds, 1 minute or 5 minutes (1 minute by default). A render with the program in front shows up as idle.
+- Today, plus a summary by week, month and year, with a chart and the average.
+- Optional floating bar: corner, display, size and opacity. It does not take focus from the program you are using.
+- Pause and resume.
+- Optional keyboard shortcuts, off by default.
+- Your times stay only on your computer.
+- Update by itself (on by default, can be turned off): only after the PC has been idle for 2 minutes, and only signed versions.
+- English and Portuguese. The installer asks on its first screen and does not need administrator rights. It can also repair, do a clean install and uninstall.
+- Explanations when you rest the mouse on something or hold the click.
+- Windows 10 and 11, 64-bit.
