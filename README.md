@@ -6,7 +6,7 @@
 
 <p align="center">
   Pick your programs and Tikko counts the time you spend in each one, by itself. No start button.<br>
-  <b>Only the program in front counts, and your times stay on your PC.</b>
+  <b>Only the program in front counts, and your times stay on your PC unless you sign in.</b>
 </p>
 
 <p align="center">
@@ -27,7 +27,7 @@
 <p align="center"><img src="media/tikko-summary-102.gif" alt="Week, month and year, program by program" width="100%"></p>
 <p align="center"><img src="media/tikko-bar-101.gif" alt="A small bar with today's time on your screen" width="100%"></p>
 
-<p align="center"><sub>Recorded with the app's real interface and sample data. Some clips are sped up.</sub></p>
+<p align="center"><sub>Recorded with the app's real interface and sample data. Some clips are sped up. In the last one, the window behind the bar is just an example.</sub></p>
 
 <p align="center"><b>✦ New in 1.2:</b> set a daily goal and Tikko tells you when you get there. An optional <a href="#-is-it-safe">7ZONE account</a> adds up your times from all your PCs.</p>
 
