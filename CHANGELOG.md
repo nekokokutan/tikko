@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 (beta) - 2026-12-22
+
+- 7ZONE account (optional): sign in with a code sent to your email. Your settings and program list are saved in your account, locked before they leave your PC.
+- With the account, your times from all your PCs are added up in Today and Summary. Programs you only use on another PC are marked.
+- Without the account, nothing changes: everything stays on your PC.
+- Settings: a new row with our other apps.
+
 ## 1.0.2 (beta) - 2026-12-22
 
 - Summary: each program has its own color in the chart and in the list. Click the color to change it.

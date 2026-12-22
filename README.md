@@ -6,7 +6,7 @@
 
 <p align="center">
   Pick your programs and Tikko counts the time you spend in each one, by itself.<br>
-  <b>No start button to forget, no account, nothing leaves your PC.</b>
+  <b>No start button to forget, no account needed.</b>
 </p>
 
 <p align="center">
@@ -60,8 +60,9 @@ Closing the window keeps Tikko counting in the tray. To quit for good, use **Set
 
 - **Who makes it:** [Neko_Kokutan](https://github.com/nekokokutan), part of [7ZONE](https://7zone.com.br).
 - **It doesn't spy on you.** Tikko knows which program is in front and when you last moved the mouse or pressed a key. It never reads which keys, what's in your windows, or the sites you visit.
-- **What it saves:** for the programs on your list only, the name, where the program is, and how long you used it. It's one file on your PC, in `%APPDATA%\Tikko`. Programs that aren't on your list are never saved.
-- **It goes online for one thing:** updates. It reads a version list on GitHub and downloads new versions from GitHub. No account, no stats, no error reports.
+- **What it saves:** for the programs on your list only, the name, where the program is, and how long you used it. It stays on your PC, in `%APPDATA%\Tikko`, unless you sign in to the optional account. Programs that aren't on your list are never saved.
+- **It goes online for updates,** and for your account if you want one. It reads a version list on GitHub and downloads new versions from GitHub. No stats, no error reports.
+- **7ZONE account (optional).** Sign in with a code sent to your email, no password, and your settings, your program list and your times are saved in your account, with the times from all your PCs added up. They're locked on your PC before they are uploaded, and not even we can read them. Save your recovery code: without it, or another signed-in PC, that copy can't be recovered, not even by us. What is on your PC stays there.
 - **Updates are checked twice.** Tikko only opens an update if the version list has our signature and the file's SHA-256 (its fingerprint) matches. It updates itself while your PC is idle. Rather decide each time? Turn off **Update by itself** in **Settings**. What changed in each version is in the [changelog](CHANGELOG.md).
 - **It checks itself.** Every time Tikko opens, it checks its own code. If something changed it, it doesn't start.
 - **Your data:** what each app keeps, what goes online and how to delete it, in plain words, is in [Privacy](PRIVACY.md#tikko).
