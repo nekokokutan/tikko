@@ -14,6 +14,7 @@
 </p>
 
 <p align="center"><b>Free · Windows</b> · in English and Portuguese</p>
+<p align="center"><b>✦ New in 1.1:</b> an optional <a href="#-is-it-safe">7ZONE account</a> adds up your times from all your PCs.</p>
 <p align="center"><sub>Windows showed a warning? <a href="#-is-it-safe">It's not a virus, here's why</a>.</sub></p>
 
 <br>
@@ -21,7 +22,7 @@
 <p align="center"><img src="media/tikko-count.gif" alt="Counts by itself: the time goes to the program in front" width="100%"></p>
 <p align="center"><img src="media/tikko-idle.gif" alt="Active and idle time, kept apart" width="100%"></p>
 
-<p align="center"><img src="media/highlights.png" alt="Counts by itself, active and idle time, week month and year, a small bar on your screen, stays on your PC, free." width="100%"></p>
+<p align="center"><img src="media/highlights-110.png" alt="Counts by itself, active and idle time, week month and year, a small bar on your screen, stays on your PC, free." width="100%"></p>
 
 
 <p align="center"><img src="media/tikko-summary-102.gif" alt="Week, month and year, program by program" width="100%"></p>
