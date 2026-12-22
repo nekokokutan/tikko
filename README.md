@@ -24,7 +24,7 @@
 <p align="center"><img src="media/highlights.png" alt="Counts by itself, active and idle time, week month and year, a small bar on your screen, stays on your PC, free." width="100%"></p>
 
 
-<p align="center"><img src="media/tikko-summary.gif" alt="Week, month and year, program by program" width="100%"></p>
+<p align="center"><img src="media/tikko-summary-102.gif" alt="Week, month and year, program by program" width="100%"></p>
 <p align="center"><img src="media/tikko-bar-101.gif" alt="A small bar with today's time on your screen" width="100%"></p>
 
 <p align="center"><sub>Recorded with the app's real interface and sample data. Some clips are sped up.</sub></p>
@@ -33,7 +33,7 @@
 
 - **Counts by itself.** Add your drawing app, your editor, your browser, whatever you use. When it's in front, the time goes to it. Switch away and it stops.
 - **Active and idle.** Stop using the mouse and keyboard for a minute and the time goes to **idle** instead. So a render still shows up, just not mixed with your hands-on time. You can make it 15 seconds or 5 minutes instead.
-- **Week, month and year.** A chart with active and idle time, your average, and how much went to each program.
+- **Week, month and year.** A chart with active and idle time, your average, and how much went to each program. Each one gets its own color, in the chart and in the list. Click the color to change it, or point at a bar to see that day or month.
 - **A small bar on your screen.** Shows the program you're in and its time today, on top of everything. It doesn't take focus from the program you're using. Drag it anywhere, pick the size and how see-through it is. Off until you turn it on.
 - **Pause and shortcuts.** Pause when you want, and set a key for it if you like. Shortcuts are off until you pick one.
 
