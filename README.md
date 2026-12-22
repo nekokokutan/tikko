@@ -1,5 +1,87 @@
-# Tikko
+<p align="center"><img src="media/icon.png" alt="" width="96"></p>
 
-Counts the time you spend in each program on Windows. Free, in beta.
+<h1 align="center">Tikko <sup><sub>beta</sub></sup></h1>
 
-[Download the latest version](https://github.com/nekokokutan/tikko/releases/latest)
+<h3 align="center">How long did you really work on that today?</h3>
+
+<p align="center">
+  Pick your programs and Tikko counts the time you spend in each one, by itself.<br>
+  <b>No start button to forget, no account, nothing leaves your PC.</b>
+</p>
+
+<p align="center">
+  <a href="../../releases/latest"><img src="media/download.png" alt="Download Tikko" width="320"></a>
+</p>
+
+<p align="center"><b>Free · Windows</b> · in English and Portuguese</p>
+<p align="center"><sub>Windows showed a warning? <a href="#-is-it-safe">It's not a virus, here's why</a>.</sub></p>
+
+<br>
+
+<p align="center"><img src="media/today.png" alt="Tikko today: active, idle and total time, and how much went to each program" width="82%"></p>
+<p align="center"><img src="media/highlights.png" alt="Counts by itself, active and idle time, week month and year, a small bar on your screen, stays on your PC, free." width="100%"></p>
+
+
+<p>
+<img src="media/summary-month.png" width="49%" alt="Summary of a month, with a chart of active and idle time">
+<img src="media/bar.png" width="49%" alt="Settings of the floating bar: where it sits, size and opacity">
+</p>
+<p align="center"><sub>The app's real interface, with sample data.</sub></p>
+
+## ✦ What it does
+
+- **Counts by itself.** Add your drawing app, your editor, your browser, whatever you use. When it's in front, the time goes to it. Switch away and it stops.
+- **Active and idle.** Stop using the mouse and keyboard for a minute and the time goes to **idle** instead. So a render still shows up, just not mixed with your hands-on time. You can make it 15 seconds or 5 minutes instead.
+- **Week, month and year.** A chart with active and idle time, your average, and how much went to each program.
+- **A small bar on your screen.** Shows the program you're in and its time today, on top of everything. It doesn't take focus from the program you're using. Drag it anywhere, pick the size and how see-through it is. Off until you turn it on.
+- **Pause and shortcuts.** Pause when you want, and set a key for it if you like. Shortcuts are off until you pick one.
+
+## ✦ Get started
+
+1. Download the `.exe` from **[Releases](../../releases/latest)** and open it. Pick English or Portuguese, then install. No admin needed.
+2. Click **Add program** and pick the ones you want to count.
+3. Work. Check **Today** or **Summary** whenever you're curious.
+
+Closing the window keeps Tikko counting in the tray. To quit for good, use **Settings**.
+
+**Need:** Windows 10 or 11 (64-bit).
+
+## ✦ Good to know
+
+- **Only the program in front counts.** Music playing in the background doesn't add time.
+- **It can't see the past.** Time starts counting when you add the program.
+- **Added a program by mistake?** Open it in the list to rename it, reset its time or remove it.
+- **Not sure what something does?** Rest the mouse on it, or hold the click, and a short note explains it.
+- **Something broke?** Open the installer again: it can also repair, do a clean install or uninstall.
+- **Uninstalling** keeps your history unless you tick the box to delete it too.
+
+## ✦ Is it safe?
+
+- **Who makes it:** [Neko_Kokutan](https://github.com/nekokokutan), part of [7ZONE](https://7zone.com.br).
+- **It doesn't spy on you.** Tikko knows which program is in front and when you last moved the mouse or pressed a key. It never reads which keys, what's in your windows, or the sites you visit.
+- **What it saves:** for the programs on your list only, the name, where the program is, and how long you used it. It's one file on your PC, in `%APPDATA%\Tikko`. Programs that aren't on your list are never saved.
+- **It goes online for one thing:** updates. It reads a version list on GitHub and downloads new versions from GitHub. No account, no stats, no error reports.
+- **Updates are checked twice.** Tikko only opens an update if the version list has our signature and the file's SHA-256 (its fingerprint) matches. It updates itself while your PC is idle. Rather decide each time? Turn off **Update by itself** in **Settings**. What changed in each version is in the [changelog](CHANGELOG.md).
+
+> [!CAUTION]
+> **Windows may say this app could be a virus. It isn't.** The installer just doesn't have a paid Windows signature yet, so SmartScreen shows a blue "Windows protected your PC" screen.
+>
+> To open it, click **More info → Run anyway**. Want to check your file first? Its SHA-256 is next to the download on the [release page](../../releases/latest). In PowerShell, run `Get-FileHash` on the file and compare.
+
+## ✦ Our other apps
+
+<p align="center">
+<a href="https://github.com/nekokokutan/rittomi"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nekokokutan/nekokokutan/main/media/apps/rittomi-dark.png"><img src="https://raw.githubusercontent.com/nekokokutan/nekokokutan/main/media/apps/rittomi-light.png" width="96" alt="Rittomi"></picture></a>
+<a href="https://github.com/nekokokutan/rittomi"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nekokokutan/nekokokutan/main/media/apps/rittomi-studio-dark.png"><img src="https://raw.githubusercontent.com/nekokokutan/nekokokutan/main/media/apps/rittomi-studio-light.png" width="96" alt="Rittomi Studio"></picture></a>
+<a href="https://github.com/nekokokutan/ae-plugins"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nekokokutan/nekokokutan/main/media/apps/ae-plugins-dark.png"><img src="https://raw.githubusercontent.com/nekokokutan/nekokokutan/main/media/apps/ae-plugins-light.png" width="96" alt="AE plug-ins"></picture></a>
+<a href="https://github.com/nekokokutan/nexus"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nekokokutan/nekokokutan/main/media/apps/nexus-dark.png"><img src="https://raw.githubusercontent.com/nekokokutan/nekokokutan/main/media/apps/nexus-light.png" width="96" alt="Nexus"></picture></a>
+<a href="https://github.com/nekokokutan/flare"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nekokokutan/nekokokutan/main/media/apps/vigia-dark.png"><img src="https://raw.githubusercontent.com/nekokokutan/nekokokutan/main/media/apps/vigia-light.png" width="96" alt="Flare"></picture></a>
+<a href="https://github.com/nekokokutan/nowbar"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nekokokutan/nekokokutan/main/media/apps/7-widget-dark.png"><img src="https://raw.githubusercontent.com/nekokokutan/nekokokutan/main/media/apps/7-widget-light.png" width="96" alt="Nowbar"></picture></a>
+<a href="https://github.com/nekokokutan/whisk"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nekokokutan/nekokokutan/main/media/apps/whisk-dark.png"><img src="https://raw.githubusercontent.com/nekokokutan/nekokokutan/main/media/apps/whisk-light.png" width="96" alt="Whisk"></picture></a>
+<a href="https://github.com/nekokokutan/flow"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nekokokutan/nekokokutan/main/media/apps/7zone-bot-dark.png"><img src="https://raw.githubusercontent.com/nekokokutan/nekokokutan/main/media/apps/7zone-bot-light.png" width="96" alt="Flow"></picture></a>
+<a href="https://github.com/nekokokutan/whisk"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nekokokutan/nekokokutan/main/media/apps/whisk-dark.png"><img src="https://raw.githubusercontent.com/nekokokutan/nekokokutan/main/media/apps/whisk-light.png" width="96" alt="Whisk"></picture></a>
+</p>
+
+<br>
+
+<p align="center"><sub>Made by <a href="https://github.com/nekokokutan">Neko_Kokutan</a> · part of <a href="https://7zone.com.br">7ZONE</a></sub></p>
