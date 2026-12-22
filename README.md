@@ -63,6 +63,7 @@ Closing the window keeps Tikko counting in the tray. To quit for good, use **Set
 - **What it saves:** for the programs on your list only, the name, where the program is, and how long you used it. It's one file on your PC, in `%APPDATA%\Tikko`. Programs that aren't on your list are never saved.
 - **It goes online for one thing:** updates. It reads a version list on GitHub and downloads new versions from GitHub. No account, no stats, no error reports.
 - **Updates are checked twice.** Tikko only opens an update if the version list has our signature and the file's SHA-256 (its fingerprint) matches. It updates itself while your PC is idle. Rather decide each time? Turn off **Update by itself** in **Settings**. What changed in each version is in the [changelog](CHANGELOG.md).
+- **Your data:** what each app keeps, what goes online and how to delete it, in plain words, is in [Privacy](PRIVACY.md#tikko).
 
 > [!CAUTION]
 > **Windows may say this app could be a virus. It isn't.** The installer just doesn't have a paid Windows signature yet, so SmartScreen shows a blue "Windows protected your PC" screen.
