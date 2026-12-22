@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 (beta) - 2026-12-21
+
+- The floating bar has slightly less rounded corners.
+- The message at the bottom no longer goes past the edge of the window.
+
 ## 1.0.0 (beta) - 2026-12-21
 
 First public version.
