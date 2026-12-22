@@ -5,17 +5,16 @@
 <h3 align="center">How long did you really work on that today?</h3>
 
 <p align="center">
-  Pick your programs and Tikko counts the time you spend in each one, by itself.<br>
-  <b>No start button to forget, no account needed.</b>
+  Pick your programs and Tikko counts the time you spend in each one, by itself. No start button.<br>
+  <b>Only the program in front counts, and your times stay on your PC.</b>
 </p>
 
 <p align="center">
   <a href="../../releases/latest"><img src="media/download.png" alt="Download Tikko" width="320"></a>
 </p>
 
-<p align="center"><b>Free · Windows</b> · in English and Portuguese</p>
-<p align="center"><b>✦ New in 1.2:</b> set a daily goal and Tikko tells you when you get there. An optional <a href="#-is-it-safe">7ZONE account</a> adds up your times from all your PCs.</p>
-<p align="center"><sub>Windows showed a warning? <a href="#-is-it-safe">It's not a virus, here's why</a>.</sub></p>
+<p align="center"><b>Free · Windows</b> · in English and Portuguese · no account needed</p>
+<p align="center"><sub>Windows may show a blue "protected your PC" screen, because the installer has no paid signature yet.<br>Click <b>More info → Run anyway</b>, or <a href="#-is-it-safe">check the file first</a>.</sub></p>
 
 <br>
 
@@ -29,6 +28,8 @@
 <p align="center"><img src="media/tikko-bar-101.gif" alt="A small bar with today's time on your screen" width="100%"></p>
 
 <p align="center"><sub>Recorded with the app's real interface and sample data. Some clips are sped up.</sub></p>
+
+<p align="center"><b>✦ New in 1.2:</b> set a daily goal and Tikko tells you when you get there. An optional <a href="#-is-it-safe">7ZONE account</a> adds up your times from all your PCs.</p>
 
 ## ✦ What it does
 
@@ -74,6 +75,16 @@ Tikko asks once if you want it to open with Windows, so it keeps counting after 
 > **Windows may say this app could be a virus. It isn't.** The installer just doesn't have a paid Windows signature yet, so SmartScreen shows a blue "Windows protected your PC" screen.
 >
 > To open it, click **More info → Run anyway**. Want to check your file first? Its SHA-256 is next to the download on the [release page](../../releases/latest). In PowerShell, run `Get-FileHash` on the file and compare.
+
+<details>
+<summary><b>🇧🇷 Em português</b></summary>
+<br>
+
+O **Tikko** conta sozinho o tempo que você passa em cada programa. Só conta o que está na frente, separa o tempo ativo do ocioso e avisa quando você bate a meta do dia. Seus tempos ficam no seu PC, a não ser que você entre na conta, que é opcional. Grátis, em português, para Windows 10 e 11.
+
+**[Baixar](../../releases/latest)**
+
+</details>
 
 ## ✦ Come say hi
 
