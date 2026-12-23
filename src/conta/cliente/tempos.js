@@ -45,11 +45,11 @@ const unpack = (b) => { const o = JSON.parse(zlib.inflateRawSync(b, { maxOutputL
 // docs: { list(), get(name), put(name, base, data), name(label) } from the account (see client.docs). Without docs everything works on this PC only.
 function createTimes({ file, docs = null, now = Date.now, rand = () => crypto.randomBytes(9).toString('base64url') }) {
   const session = () => 'r' + rand(); // a leading 'L' is only for times from before the sign-in
-  const blank = (owner = '') => ({ v: V, owner, seen: {}, fresh: [], seed: '', old: false, apps: {}, months: {} });
+  const blank = (owner = '') => ({ v: V, owner, seen: {}, fresh: [], seed: '', old: false, foreign: {}, apps: {}, months: {} });
   let book = load(file), run = session(), sent = false, skew = 0, busy = null, list = []; // list: this PC's programs, from the last view
 
   function load(f) {
-    for (const p of [f, f + '.bak']) try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); if (j.v > V) throw new Error('formato mais novo'); const b = blank(typeof j.owner === 'string' ? j.owner : ''); b.seen = obj(j.seen); b.fresh = Array.isArray(j.fresh) ? j.fresh.filter((x) => RUN.test(x)) : []; b.seed = typeof j.seed === 'string' ? j.seed : ''; b.old = j.old === true; joinApps(b.apps, j.apps); for (const [m, r] of Object.entries(obj(j.months))) if (MONTH.test(m)) joinMonth(b.months[m] = {}, r); return b; } catch { /* tries the copy */ }
+    for (const p of [f, f + '.bak']) try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); if (j.v > V) throw new Error('formato mais novo'); const b = blank(typeof j.owner === 'string' ? j.owner : ''); b.seen = obj(j.seen); b.foreign = obj(j.foreign); b.fresh = Array.isArray(j.fresh) ? j.fresh.filter((x) => RUN.test(x)) : []; b.seed = typeof j.seed === 'string' ? j.seed : ''; b.old = j.old === true; joinApps(b.apps, j.apps); for (const [m, r] of Object.entries(obj(j.months))) if (MONTH.test(m)) joinMonth(b.months[m] = {}, r); return b; } catch { /* tries the copy */ }
     for (const p of [f, f + '.bak']) if (fs.existsSync(p)) { fs.copyFileSync(p, `${f}.estragado-${Date.now()}`); break; } // never throws away what could not be read
     return blank();
   }
@@ -116,13 +116,13 @@ function createTimes({ file, docs = null, now = Date.now, rand = () => crypto.ra
       for (const [box, v] of d === '00' ? [['months', on], ['idleMonths', off]] : [['days', on], ['idleDays', off]]) if (v) { const cell = (out[box][k] ||= {}); cell[g] = (cell[g] || 0) + v; } });
     const label = (g) => (own.has(g) ? own.get(g).id : first[g]); for (const box of ['days', 'idleDays', 'months', 'idleMonths']) for (const k of Object.keys(out[box])) out[box][k] = Object.fromEntries(Object.entries(out[box][k]).map(([g, v]) => [label(g), v]));
     for (const [g, a] of own) out.apps.push({ ...a, total: (sum[g] || [0])[0], idle: (sum[g] || [0, 0])[1] });
-    for (const g of Object.keys(sum)) if (!own.has(g)) { const a = book.apps[first[g]] || {}, n = a.n || Object.entries(book.apps).filter(([i, x]) => x.n && of.get(i) === g).map(([, x]) => x.n)[0]; out.apps.push({ id: first[g], path: '', name: n || a.k || first[g], total: sum[g][0], idle: sum[g][1], elsewhere: true }); }
+    for (const g of Object.keys(sum)) if (!own.has(g)) { const a = book.apps[first[g]] || {}, n = a.n || Object.entries(book.apps).filter(([i, x]) => x.n && of.get(i) === g).map(([, x]) => x.n)[0]; out.apps.push({ id: first[g], path: '', k: a.k || '', name: n || a.k || first[g], total: sum[g][0], idle: sum[g][1], elsewhere: true }); }
     return out;
   }
 
   // Times with no owner go to the account that signs in. If the book already belongs to another account it is kept aside and the new one opens its own.
   function setOwner(owner) {
-    if (!owner || book.owner === owner) return; if (!book.owner) { book.owner = owner; book.seen = {}; save(); return; }
+    if (!owner || book.owner === owner) return; if (!book.owner) { book.owner = owner; book.seen = {}; book.foreign = {}; save(); return; }
     const other = (o) => file.replace(/(\.json)?$/, `-${sha(o).slice(0, 16)}.json`); const old = book.old; save(other(book.owner)); const f = other(owner); book = fs.existsSync(f) ? load(f) : blank(owner); book.owner = owner; book.old ||= old; run = session(); sent = false; save();
   }
 
@@ -139,17 +139,18 @@ function createTimes({ file, docs = null, now = Date.now, rand = () => crypto.ra
   async function syncOnce() {
     const l = await docs.list(); if (l.error) return { error: l.error }; setOwner(l.owner); if (Number.isFinite(l.now)) fixClock(l.now); save();
     const names = new Map(); let pulled = 0, pushed = 0;
-    const known = () => { for (const x of [APPS, ...Object.keys(book.months)]) names.set(docs.name(x), x); for (const n of Object.keys(l.tags)) if (!names.has(n)) names.set(n, ''); };
+    const known = () => { for (const x of [APPS, ...Object.keys(book.months)]) names.set(docs.name(x), x); for (const n of Object.keys(l.tags)) if (!names.has(n) && !book.foreign[n]) names.set(n, ''); };
     const hash = (label) => sha(stable(label === APPS ? { apps: book.apps } : { month: label, runs: book.months[label] || {} }));
     async function pull(name) { // brings and merges; returns what is there
       const r = await docs.get(name); if (r.error || !r.rev) return { ...r, there: '' }; let o, label = names.get(name), there; try { o = unpack(r.data); } catch (e) { return { error: e.code === 'format' ? 'format' : 'damaged' }; } // cannot open: neither erases nor overwrites
+      if (!o.apps && !o.month) { book.foreign[name] = 1; return { foreign: true }; } // another piece of the account (icons, Whisk's history): not ours, never read again
       const is = o.apps ? APPS : MONTH.test(o.month) ? o.month : ''; if (!is || docs.name(is) !== name) return { error: 'damaged' }; if (!label) names.set(name, label = is);
       if (is === APPS) { joinApps(book.apps, o.apps); there = sha(stable({ apps: o.apps })); } else { joinMonth(book.months[is] ||= {}, o.runs); there = sha(stable({ month: is, runs: o.runs })); }
       pulled++; return { rev: r.rev, tag: r.tag, there };
     }
     async function push(name) {
       for (let i = 0; ; i++) {
-        const r = await pull(name); if (r.error) return r.error; const label = names.get(name); if (!label) return ''; const h = hash(label); if (h === r.there) { book.seen[name] = { tag: r.tag, hash: h }; return ''; }
+        const r = await pull(name); if (r.error || r.foreign) return r.error || ''; const label = names.get(name); if (!label) return ''; const h = hash(label); if (h === r.there) { book.seen[name] = { tag: r.tag, hash: h }; return ''; }
         if ((book.months[label] || {})[run]) sent = true; // before sending: it may have arrived even without an answer
         const x = await docs.put(name, r.rev, pack(label === APPS ? { apps: book.apps } : { month: label, runs: book.months[label] })); if (!x.error) { book.seen[name] = { tag: x.tag, hash: h }; pushed++; return ''; }
         if (x.error !== 'newer' || i >= 8) return x.error; await new Promise((ok) => setTimeout(ok, 20 + Math.random() * 80 * (i + 1))); // another PC saved just now: merges again

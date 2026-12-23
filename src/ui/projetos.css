@@ -1,0 +1,13 @@
+/* Projects tab */
+.n.v { width: 96px; }
+.pj .cli { background: rgba(255,255,255,.035); border-radius: 13px 13px 0 0; } .pj .cli:only-child { border-radius: 13px; background: none; } .pj .cli .t { font-weight: 600; }
+.pj .cor:hover { background: none; }
+.row .s > .dot { display: inline-block; margin-right: 7px; }
+.stats .link { font-size: 13px; line-height: 24px; }
+#askProj, #pjNear { margin: 12px 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; } .sheet .two label.f { margin-top: 0; } .two select { width: 100%; height: 32px; margin: 0; background: var(--fill); max-width: none; }
+.row > select.grow { margin: 0 -6px; max-width: none; }
+.sumup { display: flex; justify-content: space-around; align-items: center; min-height: 52px; margin-top: 14px; padding: 8px 14px; color: var(--text-2); } .sumup b { font-size: 20px; line-height: 26px; font-weight: 600; color: var(--text); }
+.dates { justify-content: flex-end; }
+input[type=date] { height: 30px; border-radius: 8px; border: 1px solid var(--edge); background: var(--field); padding: 0 8px; }
+optgroup { font-weight: 400; color: var(--text-2); font-size: 12px; } optgroup option { color: var(--text); font-size: 13px; }

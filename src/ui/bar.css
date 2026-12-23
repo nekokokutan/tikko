@@ -5,6 +5,7 @@ body { font: 400 13px/16px "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", 
 #top { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 5px 0 12px; }
 #dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.22); flex: none; }
 #dot.on { background: #30d158; }
+#dot.f.work { background: #2fc79d; } #dot.f.rest { background: #338ced; }
 #name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(255,255,255,.6); }
 #name.on { color: rgba(255,255,255,.92); }
 #time { font-variant-numeric: tabular-nums; font-weight: 600; flex: none; }

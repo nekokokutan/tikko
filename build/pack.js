@@ -3,14 +3,14 @@
 'use strict';
 const fs = require('fs'), path = require('path'), strip = require('./strip');
 const ROOT = path.join(__dirname, '..'), SRC = path.join(ROOT, 'src'), OUT = path.join(ROOT, '.pack', 'src');
-const TEST_FILES = ['selftest.js', 'escondido.js', 'setup/teste.js'];
+const isTest = (rel) => /^selftest(-\w+)?\.js$/.test(rel) || ['escondido.js', 'setup/teste.js'].includes(rel);
 
 module.exports = async () => {
   const tests = process.env.PACK_TESTS === '1';
   fs.rmSync(path.join(ROOT, '.pack'), { recursive: true, force: true });
   for (const rel of fs.readdirSync(SRC, { recursive: true }).map((x) => x.split(path.sep).join('/'))) {
     const from = path.join(SRC, rel), to = path.join(OUT, rel);
-    if (!fs.statSync(from).isFile() || /\.bak/.test(rel) || (!tests && TEST_FILES.includes(rel))) continue;
+    if (!fs.statSync(from).isFile() || /\.bak/.test(rel) || (!tests && isTest(rel))) continue;
     fs.mkdirSync(path.dirname(to), { recursive: true });
     const fn = strip[path.extname(rel).slice(1)];
     if (!fn) { fs.copyFileSync(from, to); continue; }

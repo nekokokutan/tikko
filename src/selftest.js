@@ -1,18 +1,29 @@
 // Runs only with TIKKO_SHOT=<folder>: drives the real app in a hidden window, captures each screen and logs the checks.
 // TEST_NODE: a node.exe for the helper processes, since the packaged app cannot run as Node.
 const fs = require('fs'), path = require('path');
-module.exports = async function selftest({ autoUpdate, iconOf, win, bar, actions, told, back, goals, mira, data, keyErr, dir, quit }) {
+module.exports = async function selftest({ foco, autoUpdate, iconOf, win, bar, actions, told, back, goals, mira, line, projects, renders, opens, data, keyErr, dir, quit }) {
   fs.mkdirSync(dir, { recursive: true });
   if (!require('./escondido')()) { fs.writeFileSync(path.join(dir, 'resultado.json'), JSON.stringify({ ok: [], fail: ['RECUSADO: o teste não está numa área escondida'] })); return quit(); }
   const out = { ok: [], fail: [] }, wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const check = (name, cond, extra = '') => { (cond ? out.ok : out.fail).push(name + (extra ? ` (${extra})` : '')); fs.writeFileSync(path.join(dir, 'parcial.json'), JSON.stringify(out, null, 1)); };
   const js = (code) => win().webContents.executeJavaScript(code, true);
-  const shot = async (name, w = win()) => { await wait(650); fs.writeFileSync(path.join(dir, name + '.png'), (await w.webContents.capturePage()).toPNG()); };
+  const shot = async (name, w = win()) => { await wait(650); let im; for (let i = 0; !im; i++) try { im = await w.webContents.capturePage(); } catch (e) { if (i > 8) throw e; await wait(400); } fs.writeFileSync(path.join(dir, name + '.png'), im.toPNG()); };
   const click = (sel) => js(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return false; e.click(); return true; })()`);
   try {
     await new Promise((r) => (win().webContents.isLoading() ? win().webContents.once('did-finish-load', r) : r()));
     win().showInactive(); await wait(500);
     await actions.set({ key: 'lang', value: 'pt' }); await wait(200);
+    if (process.env.TIKKO_AUTO && process.env.TIKKO_AUTO !== 'demo') await actions.set({ key: 'askedStart', value: true }); // the installed app asks this one first, and only one question shows at a time
+    if (process.env.TIKKO_AUTO === 'projetos') { await require('./selftest-projetos')({ win, actions, projects, data, dir, js, shot, click, check, wait }); throw 'fim'; }
+    // 1: counting everything; demo: only leaves made-up data; the others: one feature each, on its own data or on top of the first.
+    if (process.env.TIKKO_AUTO) {
+      const A = process.env.TIKKO_AUTO, all = { win, bar, actions, line, renders, data, dir, js, shot, click, check, wait, told, foco, goals, opens };
+      if (!['foco', 'habitos'].includes(A)) await require('./selftest-auto')(all);
+      if (A !== 'demo') await actions.projSet({ asked: true }); if (A === 'habitos') await actions.sites({ op: 'later' }); // one question at a time: these are answered
+      if (['foco', 'habitos', 'jogos', 'render', 'sites'].includes(A)) await require('./selftest-' + A)(all);
+      throw 'fim';
+    }
+    check('instalação nova conta tudo sozinha', data().config.auto === true); await shot('00-primeira-vez'); await actions.set({ key: 'auto', value: false }); await wait(300); // from here on, only the list
     check('abre vazio com convite', await js(`!!document.querySelector('.empty .btn.main')`));
     await shot('01-vazio');
 
@@ -93,7 +104,7 @@ module.exports = async function selftest({ autoUpdate, iconOf, win, bar, actions
     const fits = () => js(`document.querySelector('#form').scrollWidth <= document.querySelector('#form').clientWidth && [...document.querySelectorAll('#page .n, #page .stats b, #page .stats small, #when, .col b')].every((e) => e.scrollWidth <= e.clientWidth + 1)`);
     const kind = async (x) => { await click(`[data-act=sumKind][data-k=${x}]`); await wait(300); };
     await click('nav [data-page=resumo]'); await wait(300);
-    check('guia Resumo no lugar de Semana', (await js(`document.querySelector('#bar h1').textContent + ' ' + [...document.querySelectorAll('.seg button')].map((b) => b.textContent).join()`)) === 'Resumo Semana,Mês,Ano');
+    check('guia Resumo no lugar de Semana', (await js(`document.querySelector('#bar h1').textContent + ' ' + [...document.querySelectorAll('.seg button')].map((b) => b.textContent).join()`)) === 'Resumo Dia,Semana,Mês,Ano,Programas,Categorias');
     check('semana com 7 barras e o próximo desligado', (await cols()) === 7 && await js(`document.querySelector('[data-k=seguinte]').disabled && !document.querySelector('[data-k=antes]').disabled`), await heads());
     await shot('06-resumo-semana');
     const w0 = await heads(); await click('[data-k=antes]'); await wait(300);
@@ -102,7 +113,7 @@ module.exports = async function selftest({ autoUpdate, iconOf, win, bar, actions
     await click('[data-k=seguinte]'); await wait(300); check('volta para a semana de agora', (await heads()) === w0);
     await kind('month'); check('mês com uma barra por dia', (await cols()) === new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), await heads()); await shot('06c-resumo-mes');
     await js(`document.querySelectorAll('.col')[4].dispatchEvent(new PointerEvent('pointerover', { bubbles: true }))`);
-    check('passar o mouse mostra os números do dia', await js(`!document.querySelector('.tip').hidden && /Ativo.*Ocioso.*Total/.test(document.querySelector('.tip').textContent)`), await js(`document.querySelector('.tip').innerText`)); await shot('06d-mes-dica');
+    check('passar o mouse mostra os números do dia', await js(`!document.querySelector('.chart .tip').hidden && /Em uso.*Ocioso.*Total/.test(document.querySelector('.chart .tip').textContent)`), await js(`document.querySelector('.chart .tip').innerText`)); await shot('06d-mes-dica');
     { // program color: same in the list and the chart, change it and restore the default
       const bg = (q) => js(`[...document.querySelectorAll(${JSON.stringify(q)})].map((e) => getComputedStyle(e).backgroundColor)`), lista = await bg('.cor i'), barras = await bg('.month .bar i');
       check('cada programa com uma cor, a mesma na lista e no gráfico', lista.length === d.apps.length && new Set(lista).size === lista.length && lista.every((x) => barras.includes(x)), lista.join(' '));
@@ -150,7 +161,7 @@ module.exports = async function selftest({ autoUpdate, iconOf, win, bar, actions
       await js(`(() => { const e = document.querySelector('.others [data-id=flare]'), b = e.getBoundingClientRect(); e.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: b.x + 9, clientY: b.y + 9 })); })()`); await wait(800);
       check('outros apps: balão com nome e descrição', (await js(`document.querySelector('#tip.on b')?.textContent + '|' + document.querySelector('#tip').textContent`)).startsWith('Flare|FlareAvisa no PC')); await shot('07z-outros-apps');
       const sh = require('electron').shell, was = sh.openExternal, urls = []; sh.openExternal = async (u) => { urls.push(u); }; await click('.others [data-id=flare]'); await wait(200); await actions.other({ id: 'https://exemplo.com' }); sh.openExternal = was;
-      check('outros apps: abre só o endereço da nossa lista', urls.join() === 'https://github.com/nekokokutan/flare', urls.join());
+      check('outros apps: abre só o endereço da nossa lista', urls.join() === 'https://7zone.com.br/apps/flare', urls.join());
       await js(`document.querySelector('#form').scrollTo(0, 0)`); await wait(200);
     }
     check('nenhum atalho de fábrica', d.config.keys.pause === '' && d.config.keys.bar === '');
@@ -268,10 +279,10 @@ module.exports = async function selftest({ autoUpdate, iconOf, win, bar, actions
     check('inglês', (await js(`document.querySelector('#bar h1').textContent`)) === 'Settings');
     await shot('10-english');
     await click('nav [data-page=hoje]'); await shot('11-today');
-    check('Hoje em inglês', (await js(`[...document.querySelectorAll('.thead .n')].map((e) => e.textContent).join()`)) === 'Active,Idle,Total' && /no mouse or keyboard for over 1 minute/.test(await js(`document.querySelector('#page .note').textContent`)));
+    check('Hoje em inglês', (await js(`[...document.querySelectorAll('.thead .n')].map((e) => e.textContent).join()`)) === 'In use,Idle,Total' && /no mouse or keyboard for over 1 minute/.test(await js(`document.querySelector('#page .note').textContent`)));
     await click('#page .row.top'); await wait(400); await shot('11b-program'); await click('#sheet .btn.main'); await wait(400);
     await click('nav [data-page=resumo]'); await wait(300);
-    check('Resumo em inglês', (await js(`document.querySelector('#bar h1').textContent + ' ' + [...document.querySelectorAll('.seg button')].map((b) => b.textContent).join()`)) === 'Summary Week,Month,Year', await heads());
+    check('Resumo em inglês', (await js(`document.querySelector('#bar h1').textContent + ' ' + [...document.querySelectorAll('.seg button')].map((b) => b.textContent).join()`)) === 'Summary Day,Week,Month,Year,Programs,Categories', await heads());
     await shot('11c-summary-week'); await kind('month'); await shot('11d-summary-month'); await kind('year'); check('ano em inglês cabe', await fits()); await shot('11e-summary-year');
     await actions.set({ key: 'lang', value: 'pt' });
 
@@ -286,7 +297,7 @@ module.exports = async function selftest({ autoUpdate, iconOf, win, bar, actions
       check('meta: barra do dia e linha do programa', await js(`/^Meta do dia: 1h/.test(document.querySelector('#goalN').textContent) && /^Meta por dia: 1h/.test(document.querySelector('[data-goal]').textContent)`), await js(`document.querySelector('#goalN').textContent + ' / ' + document.querySelector('[data-goal]').textContent`)); await shot('20-metas');
       check('meta: antes da hora, nada', told.length === 0);
       t.foreground = () => ({ pid: 1, path: a.path }); t.idleSeconds = () => 0; for (let i = 0; i < 30 && told.length < 2; i++) await wait(500); await wait(2500); told.splice(0, told.length, ...told.filter((x) => x.title !== 'Você voltou')); // the person may really have come back to the PC
-      check('meta batida: um aviso do dia e um do programa, uma vez só', told.length === 2 && told.every((x) => x.title === 'Meta do dia batida') && told.some((x) => x.body === `${a.name}: 1h`) && told.some((x) => x.body === '1h de tempo ativo hoje'), JSON.stringify(told));
+      check('meta batida: um aviso do dia e um do programa, uma vez só', told.length === 2 && told.every((x) => x.title === 'Meta do dia batida') && told.some((x) => x.body === `${a.name}: 1h`) && told.some((x) => x.body === '1h de tempo em uso hoje'), JSON.stringify(told));
       check('meta batida na tela', await js(`/^Meta batida: 1h/.test(document.querySelector('#goalN').textContent) && /^Meta batida: 1h/.test(document.querySelector('[data-goal]').textContent)`)); await shot('21-meta-batida');
       told.length = 0; await actions.goal({ id: a.id, value: 30 }); await wait(2300); check('meta menor que o tempo já feito: não avisa', told.length === 0, JSON.stringify(told)); await actions.goal({ id: a.id, value: 7 }); check('meta fora da lista vira sem meta', a.goal === undefined);
       t.idleSeconds = () => 900; await wait(2300); t.idleSeconds = () => 0; await wait(2300); check('volta ao PC: diz quanto tempo ficou fora', told.length === 1 && told[0].title === 'Você voltou' && /15 min/.test(told[0].body), JSON.stringify(told));
@@ -342,11 +353,11 @@ module.exports = async function selftest({ autoUpdate, iconOf, win, bar, actions
         for (const [pg, file, kind] of [['hoje', 'today'], ['resumo', 'summary-week', 'week'], ['resumo', 'summary-month', 'month'], ['resumo', 'summary-year', 'year'], ['barra', 'bar'], ['ajustes', 'settings']]) {
           await js(`(async () => { const s = await call('state'); S = { ...s, update: null, updatedTo: '' }; const a = S.apps[0].id; S.live.active = a; S.live.why = 'active'; page = '${pg}'; ${kind ? `per = { kind: '${kind}', at: '' }; await loadSum();` : ''} render(); $('#form').scrollTop = 0; document.activeElement.blur(); })()`);
           await shot(`print-${lang}-${file}`);
-          if (kind === 'week') { await js(`document.querySelectorAll('.col')[1].dispatchEvent(new PointerEvent('pointerover', { bubbles: true }))`); await shot(`print-${lang}-${file}-dica`); await js(`document.querySelector('.tip').hidden = true; acts.color({ id: R.apps[1].id })`); await shot(`print-${lang}-cores`); await js('closeSheet()'); }
+          if (kind === 'week') { await js(`document.querySelectorAll('.col')[1].dispatchEvent(new PointerEvent('pointerover', { bubbles: true }))`); await shot(`print-${lang}-${file}-dica`); await js(`document.querySelector('.chart .tip').hidden = true; acts.color({ id: R.apps[1].id })`); await shot(`print-${lang}-cores`); await js('closeSheet()'); }
         }
       }
     }
-  } catch (e) { out.fail.push('teste quebrou: ' + (e.stack || e)); }
+  } catch (e) { if (e !== 'fim') out.fail.push('teste quebrou: ' + (e.stack || e)); }
   fs.writeFileSync(path.join(dir, 'resultado.json'), JSON.stringify(out, null, 2));
   quit();
 };

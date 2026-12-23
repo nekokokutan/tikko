@@ -1,6 +1,6 @@
 // Decides when to tell the user something: a daily goal was reached, or they are back after a while away.
 // No Windows and no UI here: main.js shows the notice.
-const GOALS = [0, 15, 30, 60, 90, 120, 180, 240, 300, 360, 480, 600, 720]; // minutes of active time per day; 0 = no goal
+const GOALS = [0, 15, 30, 60, 90, 120, 180, 240, 300, 360, 480, 600, 720]; // minutes of time in use per day; 0 = no goal
 const isGoal = (n) => GOALS.includes(n);
 const AWAY = 10 * 60; // seconds away before a notice is worth it
 

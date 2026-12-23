@@ -16,6 +16,8 @@ window.bar.on((s) => {
   $('#list').setAttribute('aria-label', en ? 'Programs' : 'Programas');
   const rows = $('#rows');
   rows.replaceChildren(...(s.open ? (s.apps.length ? s.apps : [{ name: en ? 'No programs yet' : 'Nenhum programa ainda', secs: 0 }]).map((a) => { const d = document.createElement('div'); if (a.on) d.className = 'on'; const n = document.createElement('span'); n.textContent = a.name; const t = document.createElement('b'); t.textContent = hms(a.secs); d.append(n, t); return d; }) : []));
+  // A focus is on: its phase and the time left take the place of the program.
+  const f = s.focus; if (f && f.phase) { $('#name').textContent = f.wait ? (f.phase === 'rest' ? (en ? 'Break time' : 'Hora da pausa') : (en ? 'Time to come back' : 'Hora de voltar')) : f.held ? (en ? 'Focus paused' : 'Foco pausado') : f.phase === 'work' ? (en ? 'Focus' : 'Foco') : (en ? 'Break' : 'Pausa'); $('#name').className = 'on'; $('#dot').className = 'f ' + f.phase; $('#time').textContent = f.wait ? '' : `${Math.floor(f.left / 60)}:${String(f.left % 60).padStart(2, '0')}`; }
   $('#pause').setAttribute('aria-label', s.paused ? (en ? 'Resume' : 'Retomar') : (en ? 'Pause' : 'Pausar'));
 });
 const DOWN = '<svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m2 3.8 3 3 3-3"/></svg>';

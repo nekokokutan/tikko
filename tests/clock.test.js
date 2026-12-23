@@ -146,3 +146,11 @@ test('cor: arquivo antigo, sem cor guardada, recebe uma sem mexer nos tempos', (
   const d = fresh(); d.apps = [{ id: 'c:\\a.exe', path: 'C:\\a.exe', name: 'a', total: 5 }, { id: 'c:\\b.exe', path: 'C:\\b.exe', name: 'b', total: 50 }];
   c.paint(d); assert.deepEqual(d.apps.map((a) => [a.slot, a.total]), [[1, 5], [0, 50]]);
 });
+test('programs found by themselves: counted only when asked, swept when tiny, and never lost in Others for a color', () => {
+  const d = fresh(), at = { idleSec: 0, idleLimit: 60, paused: false, now }, k = c.dayKey(now); c.add(d, 'C:\\m\\meu.exe'); c.add(d, 'C:\\z\\zed.exe', 'Zed', true);
+  assert.equal(c.tick(d, { ...at, path: 'C:\\z\\zed.exe', auto: false }).counted, null); assert.equal(c.tick(d, { ...at, path: 'C:\\m\\meu.exe', auto: false }).counted, 'c:\\m\\meu.exe'); assert.equal(c.tick(d, { ...at, path: 'C:\\z\\zed.exe', auto: true, secs: 2 }).counted, 'c:\\z\\zed.exe'); assert.equal(d.apps[1].total, 2);
+  assert.deepEqual(c.sweep(d, now), []); assert.deepEqual(c.sweep(d, new Date(2026, 11, 23)), ['c:\\z\\zed.exe']); assert.equal(d.apps.length, 1);
+  d.days = {}; for (let i = 0; i < 6; i++) { c.add(d, `C:\\p${i}\\p${i}.exe`, '', true); const a = d.apps[d.apps.length - 1]; a.slot = 0; (d.days[k] ||= {})[a.id] = 5000 - i; }
+  const r = c.period(d, 'week', '', now); assert.equal(r.apps.every((a) => !a.other), true); assert.equal(new Set(r.apps.map((a) => a.color)).size, 6);
+  const p = c.period(d, 'day', '', now, '2026-12-19'); assert.deepEqual([p.from, p.to, p.prev, p.next, p.now], [k, k, '2026-12-20', '', true]);
+});
