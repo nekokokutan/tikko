@@ -5,7 +5,7 @@
 <h3 align="center">How long did you really work on that today?</h3>
 
 <p align="center">
-  Pick your programs and Tikko counts the time you spend in each one, by itself. No start button.<br>
+  Tikko counts the time you spend in each program, by itself. No start button.<br>
   <b>Only the program in front counts, and your times stay on your PC unless you sign in.</b>
 </p>
 
@@ -29,13 +29,18 @@
 
 <p align="center"><sub>Recorded with the app's real interface and sample data. Some clips are sped up.</sub></p>
 
-<p align="center"><b>✦ New in 1.2:</b> set a daily goal and Tikko tells you when you get there. An optional <a href="#-is-it-safe">7ZONE account</a> adds up your times from all your PCs.</p>
+<p align="center"><b>✦ New in 1.3:</b> every program counted by itself, a timeline of your day, time in games, time per project and a focus timer.</p>
 
 ## ✦ What it does
 
-- **Counts by itself.** Add your drawing app, your editor, your browser, whatever you use. When it's in front, the time goes to it. Switch away and it stops.
-- **Active and idle.** Stop using the mouse and keyboard for a minute and the time goes to **idle** instead. So a render still shows up, just not mixed with your hands-on time. You can make it 15 seconds or 5 minutes instead.
-- **Week, month and year.** A chart with active and idle time, your average, and how much went to each program. Each one gets its own color, in the chart and in the list. Click the color to change it, or point at a bar to see that day or month.
+- **Counts by itself.** Your drawing app, your editor, your browser, whatever you use. When it's in front, the time goes to it. Switch away and it stops. Prefer to count only a few? Pick them in **Settings**.
+- **Your day in a line.** See the hours at which you used each program, and how long the PC was on, in use and idle.
+- **Games.** Hours, sessions and cover of each game, how long it has been open, and a daily limit that lets you know.
+- **Projects.** Time on each After Effects, Premiere and Photoshop project, with clients, hourly rate and a PDF or Excel report. Off until you turn it on.
+- **Time per site.** In Chrome and Edge, only the site's name. Off until you turn it on.
+- **Focus.** Pick a time, start, and follow it on the bar. With a break reminder, if you want one.
+- **Active and idle.** Stop using the mouse and keyboard for a minute and the time goes to **idle** instead. A render shows up apart, not mixed with your hands-on time. You can make it 15 seconds or 5 minutes instead.
+- **Week, month and year.** A chart with active and idle time, your average, and how much went to each program. Each one gets its own color, in the chart and in the list. Click the color to change it, or click a day to open it. This week is compared with the last one, and your year fits in an image.
 - **A small bar on your screen.** Shows the program you're in and its time today, on top of everything. It doesn't take focus from the program you're using. Drag it anywhere, pick the size and how see-through it is. Off until you turn it on.
 - **Goals.** Pick how many hours you want to do per day, in total or for each program. Tikko tells you when you get there.
 - **Welcome back.** When you return to the PC, a notice says how long you were away. You can turn it off.
@@ -44,7 +49,7 @@
 ## ✦ Get started
 
 1. Download the `.exe` from **[Releases](../../releases/latest)** and open it. Pick English or Portuguese, then install. No admin needed.
-2. Click **Add program** and pick the ones you want to count, or press **Click its window** and click the program on your screen.
+2. Tikko asks if you want to count every program or only the ones you pick.
 3. Work. Check **Today** or **Summary** whenever you're curious.
 
 Tikko asks once if you want it to open with Windows, so it keeps counting after a restart. Closing the window keeps it counting in the tray. To quit for good, use **Settings**.
@@ -53,9 +58,9 @@ Tikko asks once if you want it to open with Windows, so it keeps counting after 
 
 ## ✦ Good to know
 
-- **Only the program in front counts.** Music playing in the background doesn't add time.
-- **It can't see the past.** Time starts counting when you add the program.
-- **Added a program by mistake?** Open it in the list to rename it, reset its time or remove it.
+- **Only the program in front counts.** Music playing in the background doesn't add time. Games also show how long they have been open.
+- **It can't see the past.** Time starts counting when you install it.
+- **Don't want a program counted?** Open it in the list and press **Stop counting**. You can also rename it or reset its time there.
 - **Not sure what something does?** Rest the mouse on it, or hold the click, and a short note explains it.
 - **Something broke?** Open the installer again: it can also repair, do a clean install or uninstall.
 - **Uninstalling** keeps your history unless you tick the box to delete it too.
@@ -64,10 +69,10 @@ Tikko asks once if you want it to open with Windows, so it keeps counting after 
 
 - **Who makes it:** [Neko_Kokutan](https://github.com/nekokokutan), part of [7ZONE](https://7zone.com.br).
 - **You can check it yourself.** The [source code](src) is right here.
-- **It doesn't spy on you.** Tikko knows which program is in front and when you last moved the mouse or pressed a key. It never reads which keys, what's in your windows, or the sites you visit.
-- **What it saves:** for the programs on your list only, the name, where the program is, and how long you used it. It stays on your PC, in `%APPDATA%\Tikko`, unless you sign in to the optional account. Programs that aren't on your list are never saved.
+- **It doesn't spy on you.** Tikko knows which program is in front and when you last moved the mouse or pressed a key. It never reads which keys you press or what's in your windows. Two extras read a little more, only if you turn them on: time per project reads the window title of After Effects, Premiere and Photoshop to save the project's name, and time per site reads the address bar of Chrome and Edge to save the site's name, never the full address.
+- **What it saves:** the name of each program you use, where it is, how long you used it and at what hours, and when the PC was turned on and off. It stays on your PC, in `%APPDATA%\Tikko`, unless you sign in to the optional account. You can count only the programs you pick, and turn off or delete the timeline.
 - **It goes online for updates,** and for your account if you want one. It reads a version list on GitHub and downloads new versions from GitHub. If you use **Send feedback**, it sends the message you wrote, with the app's name and version. No stats, no error reports.
-- **7ZONE account (optional).** Sign in with a code sent to your email, no password, and your settings, your program list and your times are saved in your account, with the times from all your PCs added up. They're locked on your PC before they are uploaded, and not even we can read them. Save your recovery code: without it, or another signed-in PC, that copy can't be recovered, not even by us. What is on your PC stays there.
+- **7ZONE account (optional).** Sign in with a code sent to your email, no password, and your settings, your programs with their icons and your times are saved in your account, with the times from all your PCs added up. The timeline, projects, clients, rates and sites never go. They're locked on your PC before they are uploaded, and not even we can read them. Save your recovery code: without it, or another signed-in PC, that copy can't be recovered, not even by us. What is on your PC stays there.
 - **Updates are checked twice.** Tikko only opens an update if the version list has our signature and the file's SHA-256 (its fingerprint) matches. It updates itself while your PC is idle. Rather decide each time? Turn off **Update by itself** in **Settings**. What changed in each version is in the [changelog](CHANGELOG.md).
 - **It checks itself.** Every time Tikko opens, it checks its own code. If something changed it, it doesn't start.
 - **Your data:** what each app keeps, what goes online and how to delete it, in plain words, is in [Privacy](PRIVACY.md#tikko).
@@ -81,7 +86,7 @@ Tikko asks once if you want it to open with Windows, so it keeps counting after 
 <summary><b>🇧🇷 Em português</b></summary>
 <br>
 
-O **Tikko** conta sozinho o tempo que você passa em cada programa. Só conta o que está na frente, separa o tempo ativo do ocioso e avisa quando você bate a meta do dia. Seus tempos ficam no seu PC, a não ser que você entre na conta, que é opcional. Grátis, em português, para Windows 10 e 11.
+O **Tikko** conta sozinho o tempo que você passa em cada programa. Mostra o seu dia numa linha do tempo, separa o tempo em uso do ocioso, conta os jogos e avisa quando você bate a meta do dia. Tempo por projeto e por site são opcionais e vêm desligados. Seus tempos ficam no seu PC, a não ser que você entre na conta, que é opcional. Grátis, em português, para Windows 10 e 11.
 
 O código está aqui para você conferir se é seguro, já que o app tem login, e para sugerir melhorias no [Discord da 7ZONE](https://dc.7zone.com.br). **Não é permitido copiar para outros projetos, compartilhar nem vender.**
 

@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.3.2 (beta) - 2026-12-23
+
+- Tikko counts every program you use by itself. Prefer only a few? Pick them in Settings.
+- Timeline: see the hours at which you used each program. It stays on your PC, and you can delete it anytime.
+- PC time: how long it was on, in use and idle, and when it was turned on and off. Time spent rendering shows apart from idle.
+- Games: hours, sessions, cover and a daily limit that lets you know. Also how long the game has been open, even with another window in front.
+- Categories, focus timer with break reminder, this week against the last one, days in a row meeting your goal, and your year in an image.
+- Projects: time on each After Effects, Premiere and Photoshop project, with clients, hourly rate and a PDF or Excel report. Off until you turn it on.
+- Time per site in Chrome and Edge. Off until you turn it on. It saves only the site's name, only on your PC.
+- 7ZONE account: if you format your PC, your programs come back with name, icon and time. You can turn that off in Settings.
+- Click a day on the chart to open it.
+- "Stop counting" a program now keeps the time already counted.
+- Programs whose icon Windows showed blank now get their own icon.
+- Fixed: the installer could say Tikko was still open after it was closed.
+
 ## 1.2.0 (beta) - 2026-12-22
 
 - Goals: choose how many hours you want to do per day, in total or for each program. Tikko tells you when you get there.
