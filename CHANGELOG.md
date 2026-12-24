@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.3 (beta) - 2026-12-24
+
+- Weekly reminder for people without a 7ZONE account: a small card with one line per week. "Not now" closes it, and people with an account never see it.
+
 ## 1.3.2 (beta) - 2026-12-23
 
 - Tikko counts every program you use by itself. Prefer only a few? Pick them in Settings.

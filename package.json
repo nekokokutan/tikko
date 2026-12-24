@@ -1,7 +1,7 @@
 {
   "name": "tikko",
   "productName": "Tikko",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "beta": true,
   "description": "Conta quanto tempo você passa em cada programa",
   "main": "src/main.js",
